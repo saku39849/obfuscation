@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>saku HTML OBFUSCATOR — HTML / CSS / JS Encrypter & Packer</title>
-  <meta name="description" content="sakuが作ったブラウザ完結のHTML/CSS/JS難読化・暗号化ツール。インストール不要でコピー・ダウンロード対応。" />
+  <title>saku HTML OBFUSCATOR — Red &amp; Blue Edition</title>
+  <meta name="description" content="sakuが作った赤×青デザインのブラウザ完結HTML/CSS/JS難読化・暗号化ツール。" />
   <style>
     :root {
-      --bg: #070304;
-      --surface: #110708;
-      --surface-2: #190a0c;
+      --bg: #060711;
+      --surface: #0c1021;
+      --surface-2: #121830;
       --text: #f8fafc;
-      --muted: #b08b8f;
-      --border: #3a1419;
-      --accent: #ef233c;
-      --accent-dark: #8d0801;
-      --accent-glow: rgba(239, 35, 60, 0.35);
-      --ok: #34d399;
+      --muted: #a3b1cc;
+      --border: #253156;
+      --red: #ff2a4b;
+      --red-dark: #9e0b26;
+      --blue: #2589ff;
+      --blue-dark: #0f4499;
+      --ok: #38bdf8;
       --radius: 12px;
     }
 
@@ -27,8 +28,9 @@
       min-height: 100vh;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Hiragino Sans", "Noto Sans JP", monospace;
       background:
-        radial-gradient(700px 320px at 50% -80px, rgba(239, 35, 60, 0.18), transparent 70%),
-        var(--bg);
+        radial-gradient(620px 340px at 22% -60px, rgba(255, 42, 75, 0.28), transparent 70%),
+        radial-gradient(640px 360px at 80% -40px, rgba(37, 137, 255, 0.30), transparent 72%),
+        linear-gradient(180deg, #070917 0%, var(--bg) 55%, #05060e 100%);
       color: var(--text);
       line-height: 1.6;
       display: flex;
@@ -49,30 +51,45 @@
     }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.08em;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 3px 10px;
+      color: #e2e8f0;
+      border: 1px solid rgba(37, 137, 255, 0.45);
+      background: linear-gradient(90deg, rgba(255, 42, 75, 0.18), rgba(37, 137, 255, 0.18));
+      padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
+    .badge i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red), 12px 0 0 var(--blue), 12px 0 10px var(--blue);
+      margin-right: 12px;
+    }
+
     h1 {
       margin: 0;
-      font-size: clamp(1.55rem, 5vw, 2.3rem);
+      font-size: clamp(1.6rem, 5.2vw, 2.4rem);
       font-weight: 900;
       letter-spacing: 0.06em;
-      line-height: 1.25;
-      color: var(--accent);
-      text-shadow: 0 0 18px var(--accent-glow);
+      line-height: 1.24;
+      background: linear-gradient(90deg, #ff3b5c 0%, #ff6b81 36%, #59a9ff 68%, #1d7bff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(37, 137, 255, 0.25));
     }
 
     .subtitle {
-      margin: 8px 0 0;
+      margin: 10px 0 0;
       font-size: 0.86rem;
       color: var(--muted);
       letter-spacing: 0.04em;
@@ -89,8 +106,20 @@
     .section-title {
       font-size: 1rem;
       font-weight: 800;
-      color: var(--accent);
       letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-red {
+      color: #ff4d6d;
+      text-shadow: 0 0 12px rgba(255, 42, 75, 0.35);
+    }
+
+    .title-blue {
+      color: #4da1ff;
+      text-shadow: 0 0 12px rgba(37, 137, 255, 0.35);
     }
 
     .btn-group {
@@ -103,7 +132,7 @@
       font: inherit;
       cursor: pointer;
       border-radius: 8px;
-      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     button:active {
@@ -111,17 +140,22 @@
     }
 
     .btn-sub {
-      background: #1f1b1c;
+      background: var(--surface-2);
       color: #f1f5f9;
-      border: 1px solid #3c2a2c;
+      border: 1px solid var(--border);
       padding: 6px 14px;
       font-size: 0.8rem;
       font-weight: 700;
     }
 
     .btn-sub:hover {
-      border-color: var(--accent);
-      background: #2b181b;
+      border-color: var(--blue);
+      background: rgba(37, 137, 255, 0.18);
+    }
+
+    .btn-sub.btn-red:hover {
+      border-color: var(--red);
+      background: rgba(255, 42, 75, 0.2);
     }
 
     .btn-sub:disabled {
@@ -133,18 +167,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(180deg, #b80c19, var(--accent-dark));
+      background: linear-gradient(90deg, var(--red-dark) 0%, var(--red) 48%, var(--blue) 100%);
       color: #fff;
-      border: 1px solid #ef233c;
-      padding: 12px 30px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      box-shadow: 0 6px 22px rgba(239, 35, 60, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 12px 34px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      box-shadow:
+        -8px 4px 24px rgba(255, 42, 75, 0.35),
+        8px 4px 24px rgba(37, 137, 255, 0.38);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(180deg, #d90429, #9b0b12);
+      filter: brightness(1.12);
+      box-shadow:
+        -10px 4px 28px rgba(255, 42, 75, 0.48),
+        10px 4px 28px rgba(37, 137, 255, 0.52);
     }
 
     .action-center {
@@ -156,7 +195,7 @@
       width: 100%;
       min-height: 220px;
       resize: vertical;
-      background: #090405;
+      background: var(--surface);
       color: #f8fafc;
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -167,13 +206,18 @@
       outline: none;
     }
 
-    textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(239, 35, 60, 0.2);
+    #inputHtml:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 2px rgba(255, 42, 75, 0.28);
+    }
+
+    #outputHtml:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(37, 137, 255, 0.3);
     }
 
     textarea::placeholder {
-      color: #7c6266;
+      color: #6b7b99;
     }
 
     .status {
@@ -185,10 +229,11 @@
     }
 
     .status.ok { color: var(--ok); }
-    .status.err { color: var(--accent); }
+    .status.err { color: var(--red); }
 
     footer {
       border-top: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(255, 42, 75, 0.08), rgba(37, 137, 255, 0.08));
       padding: 16px;
       text-align: center;
       font-size: 0.78rem;
@@ -196,26 +241,26 @@
     }
 
     footer a {
-      color: #f1f5f9;
+      color: #93c5fd;
       text-decoration: none;
       margin: 0 8px;
     }
 
-    footer a:hover { color: var(--accent); }
+    footer a:hover { color: #ff6b81; }
   </style>
 </head>
 <body>
   <main class="container">
     <header>
-      <div class="badge">BUILT BY saku</div>
+      <div class="badge"><i></i>BUILT BY saku · RED &amp; BLUE</div>
       <h1>saku HTML<br />OBFUSCATOR (AUTO)</h1>
       <p class="subtitle">HTML / CSS / JS Deep Encrypter &amp; Packer</p>
     </header>
 
     <section aria-label="入力エリア">
       <div class="section-head">
-        <label class="section-title" for="inputHtml">Input HTML</label>
-        <button class="btn-sub" id="clearBtn" type="button">クリア</button>
+        <label class="section-title title-red" for="inputHtml">Input HTML</label>
+        <button class="btn-sub btn-red" id="clearBtn" type="button">クリア</button>
       </div>
       <textarea
         id="inputHtml"
@@ -230,7 +275,7 @@
 
     <section aria-label="出力エリア">
       <div class="section-head">
-        <label class="section-title" for="outputHtml">Output HTML</label>
+        <label class="section-title title-blue" for="outputHtml">Output HTML</label>
         <div class="btn-group">
           <button class="btn-sub" id="copyBtn" type="button" disabled>コピー</button>
           <button class="btn-sub" id="downloadBtn" type="button" disabled>ダウンロード</button>
@@ -266,10 +311,9 @@
     }
 
     function obfuscateHtml(rawHtml) {
-      // UTF-8バイト列へ変換してランダムなXORキーで16進数化
       const bytes = new TextEncoder().encode(rawHtml);
-      const xorKey = Math.floor(Math.random() * 200) + 21; // 21〜220
-      const shift = Math.floor(Math.random() * 40) + 17;  // 17〜56
+      const xorKey = Math.floor(Math.random() * 200) + 21;
+      const shift = Math.floor(Math.random() * 40) + 17;
 
       let hex = "";
       for (let i = 0; i < bytes.length; i++) {
@@ -277,7 +321,6 @@
         hex += enc;
       }
 
-      // 復元ローダー（日本語などのUTF-8も崩れずに復元）
       const loader =
         `var _b=new Uint8Array(_h.length/2);` +
         `for(var _j=0;_j<_b.length;_j++)_b[_j]=parseInt(_h.substr(_j*2,2),16)^${xorKey};` +
