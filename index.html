@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>saku Scrambler — 左:通常 / 右:難読化</title>
-  <meta name="description" content="左に通常HTML、右に難読化コードを並べるsaku製ツール。S9コミュニティ導線・履歴・テスト実行付き。" />
+  <title>saku Scrambler Pro — AES-GCM HTML難読化</title>
+  <meta name="description" content="Web Crypto AES-GCM対応のHTML難読化ツール。左に通常HTML、右に暗号化ローダーを出力。S9コミュニティ導線付き。" />
   <style>
     :root {
       --bg: #060812;
@@ -134,7 +134,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 11px 16px;
+      padding: 12px 16px;
       border-radius: 14px;
       background: var(--panel);
       border: 1px solid var(--line);
@@ -149,13 +149,15 @@
       flex-wrap: wrap;
     }
 
-    .opt-group select {
+    .opt-group select,
+    .opt-group input[type="password"],
+    .opt-group input[type="text"] {
       font: inherit;
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 5px 10px;
+      padding: 6px 10px;
     }
 
     .opt-group label {
@@ -182,7 +184,7 @@
       border-radius: var(--radius);
       border: 1px solid var(--line);
       background: var(--panel);
-      min-height: 124px;
+      min-height: 112px;
       display: flex;
       align-items: center;
       padding: 14px 16px;
@@ -194,8 +196,8 @@
     .media-card.tap-comm:hover { border-color: var(--blue); }
 
     .media-thumb {
-      width: 88px;
-      height: 88px;
+      width: 80px;
+      height: 80px;
       border-radius: 14px;
       object-fit: cover;
       border: 1px solid var(--line);
@@ -204,7 +206,7 @@
 
     .media-fallback {
       width: 100%;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 11px;
       border: 1px dashed var(--line);
       background: linear-gradient(90deg, var(--red-soft), var(--blue-soft));
@@ -215,8 +217,17 @@
       flex-wrap: wrap;
     }
 
-    .media-fallback strong { font-size: 0.9rem; display: block; }
-    .media-fallback span { font-size: 0.78rem; color: var(--muted); }
+    .media-fallback strong { font-size: 0.88rem; display: block; }
+    .media-fallback span { font-size: 0.76rem; color: var(--muted); }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--panel-2);
+    }
 
     .split {
       display: grid;
@@ -260,15 +271,6 @@
     .pane.left .pane-title { color: #ff6b84; }
     .pane.right .pane-title { color: #6ab0ff; }
 
-    .tag {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      color: var(--muted);
-      background: var(--panel-2);
-    }
-
     .tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
     button.mini, label.mini {
@@ -292,7 +294,7 @@
 
     textarea {
       width: 100%;
-      min-height: 340px;
+      min-height: 350px;
       resize: vertical;
       border-radius: 12px;
       border: 1px solid var(--line);
@@ -338,43 +340,6 @@
 
     .status.ok { color: var(--ok); border-color: rgba(56, 189, 248, 0.35); }
     .status.err { color: #ff6b84; border-color: rgba(255, 51, 85, 0.35); }
-
-    .history-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: var(--radius);
-      background: var(--panel);
-      border: 1px solid var(--line);
-    }
-
-    .history-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 0.84rem;
-      font-weight: 800;
-    }
-
-    .history-list {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .history-chip {
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font: inherit;
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
-
-    .history-chip:hover { border-color: var(--blue); }
 
     .community {
       margin-top: 24px;
@@ -437,15 +402,6 @@
     .community h2 { margin: 0 0 8px; font-size: 1.35rem; font-weight: 900; }
     .community p { margin: 0 0 14px; color: var(--muted); font-size: 0.88rem; }
 
-    .perks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .perk {
-      font-size: 0.78rem;
-      padding: 5px 11px;
-      border-radius: 10px;
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-    }
-
     .comm-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .comm-btn {
       text-decoration: none;
@@ -474,10 +430,9 @@
       gap: 10px;
     }
 
-    .comm-preview a { display: block; border-radius: 10px; overflow: hidden; }
     .comm-preview img {
       width: 100%;
-      height: 176px;
+      height: 170px;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--line);
@@ -535,28 +490,33 @@
       <a class="brand-link" href="#s9-community" title="タップしてS9コミュニティへ移動">
         <img class="mark-img" src="assets/preview.png" alt="saku アイコン" onerror="this.style.background='linear-gradient(135deg,#ff3355,#2d8cff)';" />
         <div>
-          <h1>saku Scrambler</h1>
-          <p class="sub">左：通常HTML（赤） ／ 右：難読化コード（青） · アイコンタップでS9へ</p>
+          <h1>saku Scrambler Pro</h1>
+          <p class="sub">AES-GCM 256bit + PBKDF2 · 左：通常HTML（赤） ／ 右：難読化コード（青）</p>
         </div>
       </a>
       <div class="top-actions">
         <button class="btn-ghost" id="sampleBtn" type="button">サンプル読込</button>
-        <button class="btn-run" id="runBtn" type="button">右へ難読化 →</button>
+        <button class="btn-run" id="runBtn" type="button">AES難読化 →</button>
       </div>
     </header>
 
-    <section class="options-bar" aria-label="難読化オプション">
+    <section class="options-bar" aria-label="暗号化オプション">
       <div class="opt-group">
         <label>
-          強度:
-          <select id="modeSelect">
-            <option value="single">Standard (1重)</option>
-            <option value="double">Double Pack (2重)</option>
+          モード:
+          <select id="lockMode">
+            <option value="embedded">自動復号（鍵を同梱）</option>
+            <option value="passphrase">パスフレーズロック（鍵必須）</option>
           </select>
         </label>
+        <input id="passInput" type="password" placeholder="パスフレーズ（ロック時）" style="display:none;min-width:190px;" />
         <label>
           <input type="checkbox" id="stripComments" checked />
-          HTMLコメント削除
+          コメント削除
+        </label>
+        <label>
+          <input type="checkbox" id="minifySpaces" />
+          空白圧縮
         </label>
       </div>
       <a class="btn-ghost" href="#s9-community" style="padding:5px 12px;font-size:0.78rem;">S9コミュニティへ ↓</a>
@@ -567,8 +527,8 @@
         <img class="media-thumb" src="assets/preview.png" alt="saku ネオンアイコン" onerror="this.style.display='none';" />
         <div class="media-fallback">
           <div>
-            <strong>saku Scrambler · S9コミュニティ連携</strong>
-            <span>画像やアイコンをタップするとS9コミュニティへ移動できるよ</span>
+            <strong>AES-GCM 暗号化ローダー生成</strong>
+            <span>ランダム Salt / IV / 識別子で毎回違う出力になるよ</span>
           </div>
           <span class="tag">TAP → S9</span>
         </div>
@@ -576,10 +536,10 @@
       <div class="media-card">
         <div class="media-fallback" style="width:100%;">
           <div>
-            <strong>ショートカット</strong>
-            <span>ファイル読込・テスト実行・履歴復元に対応</span>
+            <strong>注意</strong>
+            <span>パスフレーズロックは鍵を忘れると復元不可</span>
           </div>
-          <span class="tag">v2.1</span>
+          <span class="tag">WEB CRYPTO</span>
         </div>
       </div>
     </section>
@@ -603,17 +563,17 @@
 
       <div class="pane right">
         <div class="pane-head">
-          <div class="pane-title">右：難読化コード <span class="tag">OUTPUT</span></div>
+          <div class="pane-title">右：難読化コード <span class="tag">AES-GCM</span></div>
           <div class="tools">
             <button class="mini" id="testBtn" type="button" disabled>テスト実行</button>
             <button class="mini" id="copyBtn" type="button" disabled>コピー</button>
             <button class="mini" id="downloadBtn" type="button" disabled>保存</button>
           </div>
         </div>
-        <textarea id="outputHtml" readonly spellcheck="false" placeholder="ここに難読化後のコードが出る..."></textarea>
+        <textarea id="outputHtml" readonly spellcheck="false" placeholder="ここに暗号化＋難読化ローダーが出力される..."></textarea>
         <div class="meta-row">
           <span id="outStats">0 文字</span>
-          <span>Packed</span>
+          <span>PBKDF2 250k</span>
         </div>
       </div>
     </section>
@@ -622,14 +582,6 @@
       <span id="statusMsg">待機中</span>
       <span id="sizeInfo"></span>
     </div>
-
-    <section class="history-box" aria-label="履歴">
-      <div class="history-head">
-        <span>直近の履歴（最大5件）</span>
-        <button class="mini red" id="clearHistoryBtn" type="button">履歴削除</button>
-      </div>
-      <div class="history-list" id="historyList"></div>
-    </section>
 
     <section class="community" id="s9-community" aria-label="S9コミュニティ">
       <div>
@@ -645,13 +597,8 @@
         <h2>S9コミュニティ</h2>
         <p>
           自作ツール・HTML/JSの改造ネタ・Roblox系ユーティリティの共有や相談ができる場。
-          初めての人でもそのまま試せるテンプレや最新リンクをまとめてる。
+          最新リンクやテンプレをまとめてる。
         </p>
-        <div class="perks">
-          <span class="perk">新作ツール先行共有</span>
-          <span class="perk">コピペで動くUI配布</span>
-          <span class="perk">バグ報告・改善相談</span>
-        </div>
         <div class="comm-actions">
           <a class="comm-btn primary" id="commJoinLink" href="https://s9-roblox-en.vercel.app/" target="_blank" rel="noopener noreferrer">s9-roblox-en を開く</a>
           <a class="comm-btn" href="https://github.com/saku39849/display-source-code" target="_blank" rel="noopener noreferrer">GitHub を見る</a>
@@ -660,7 +607,7 @@
 
       <div class="comm-preview">
         <a href="https://s9-roblox-en.vercel.app/" target="_blank" rel="noopener noreferrer" title="タップしてS9コミュニティへ">
-          <img id="previewImg" src="assets/preview.png" alt="S9コミュニティ プレビュー画像" onerror="this.style.display='none';" />
+          <img src="assets/preview.png" alt="S9コミュニティ プレビュー画像" onerror="this.style.display='none';" />
         </a>
         <div class="comm-meta">
           <span>Owner: saku</span>
@@ -671,19 +618,20 @@
   </main>
 
   <nav class="mobile-dock" aria-label="モバイル操作バー">
-    <button class="dock-run" id="dockRunBtn" type="button">難読化</button>
+    <button class="dock-run" id="dockRunBtn" type="button">AES難読化</button>
     <button id="dockCopyBtn" type="button">コピー</button>
     <a href="#s9-community">S9</a>
   </nav>
 
   <script>
-    const COMMUNITY_URL = "https://s9-roblox-en.vercel.app/"; // コミュニティ招待URLが決まったらここを変更
-    const HISTORY_KEY = "saku_scrambler_history_v1";
+    const COMMUNITY_URL = "https://s9-roblox-en.vercel.app/";
 
     const inputEl = document.getElementById("inputHtml");
     const outputEl = document.getElementById("outputHtml");
-    const modeSelect = document.getElementById("modeSelect");
+    const lockModeEl = document.getElementById("lockMode");
+    const passInputEl = document.getElementById("passInput");
     const stripCommentsEl = document.getElementById("stripComments");
+    const minifySpacesEl = document.getElementById("minifySpaces");
     const runBtn = document.getElementById("runBtn");
     const dockRunBtn = document.getElementById("dockRunBtn");
     const clearBtn = document.getElementById("clearBtn");
@@ -698,10 +646,12 @@
     const sizeInfo = document.getElementById("sizeInfo");
     const inStats = document.getElementById("inStats");
     const outStats = document.getElementById("outStats");
-    const historyList = document.getElementById("historyList");
-    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
 
     document.getElementById("commJoinLink").href = COMMUNITY_URL;
+
+    lockModeEl.addEventListener("change", () => {
+      passInputEl.style.display = lockModeEl.value === "passphrase" ? "inline-block" : "none";
+    });
 
     function updateStats() {
       const text = inputEl.value;
@@ -722,109 +672,135 @@
       downloadBtn.disabled = !enabled;
     }
 
-    function packOnce(rawHtml) {
-      const bytes = new TextEncoder().encode(rawHtml);
-      const xorKey = Math.floor(Math.random() * 200) + 21;
-      const shift = Math.floor(Math.random() * 40) + 17;
+    function randIdent(prefix = "v") {
+      const bytes = crypto.getRandomValues(new Uint8Array(6));
+      return prefix + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
 
-      let hex = "";
-      for (let i = 0; i < bytes.length; i++) {
-        hex += (bytes[i] ^ xorKey).toString(16).padStart(2, "0");
+    function toHex(buf) {
+      return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function preprocessHtml(raw) {
+      let s = raw;
+      if (stripCommentsEl.checked) {
+        s = s.replace(/<!--[\s\S]*?-->/g, "");
       }
-
-      const loader =
-        `var _b=new Uint8Array(_h.length/2);` +
-        `for(var _j=0;_j<_b.length;_j++)_b[_j]=parseInt(_h.substr(_j*2,2),16)^${xorKey};` +
-        `var _d=new TextDecoder().decode(_b);` +
-        `document.open();document.write(_d);document.close();`;
-
-      const arr = [];
-      for (let i = 0; i < loader.length; i++) {
-        arr.push(loader.charCodeAt(i) + shift);
+      if (minifySpacesEl.checked) {
+        s = s.replace(/>\s+</g, "><").replace(/\n{2,}/g, "\n").trim();
       }
+      return s;
+    }
 
-      return (
-        `<script>` +
-        `var _h='${hex}';` +
-        `var _a=[${arr.join(",")}],_s='';` +
-        `for(var _i=0;_i<_a.length;_i++)_s+=String.fromCharCode(_a[_i]-${shift});` +
-        `window['\\x65\\x76\\x61\\x6c'](_s);` +
-        `<\/script>`
+    async function deriveKey(secret, saltBytes, iterations = 250000) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(secret),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: saltBytes, iterations, hash: "SHA-256" },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt"]
       );
     }
 
-    function packHtml(rawHtml) {
-      let src = rawHtml;
-      if (stripCommentsEl.checked) {
-        src = src.replace(/<!--[\s\S]*?-->/g, "");
-      }
-      let out = packOnce(src);
-      if (modeSelect.value === "double") {
-        out = packOnce(out);
-      }
-      return out;
-    }
-
-    function loadHistory() {
-      try {
-        return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveHistory(raw) {
-      const items = loadHistory().filter((x) => x.code !== raw);
-      items.unshift({
-        time: new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }),
-        len: raw.length,
-        code: raw
-      });
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 5)));
-      renderHistory();
-    }
-
-    function renderHistory() {
-      const items = loadHistory();
-      if (!items.length) {
-        historyList.innerHTML = `<span style="color:var(--muted);font-size:0.78rem;">履歴はまだありません</span>`;
-        return;
-      }
-      historyList.innerHTML = "";
-      items.forEach((item, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "history-chip";
-        btn.textContent = `#${idx + 1} (${item.time} / ${item.len}文字)`;
-        btn.addEventListener("click", () => {
-          inputEl.value = item.code;
-          updateStats();
-          setStatus(`履歴 #${idx + 1} を復元しました。`, "ok");
-        });
-        historyList.appendChild(btn);
-      });
-    }
-
-    function runPack() {
+    async function buildEncryptedHtml() {
       const raw = inputEl.value;
-      if (!raw.trim()) {
-        setStatus("左側にHTMLを入力してください。", "err");
-        return;
-      }
-      const packed = packHtml(raw);
-      outputEl.value = packed;
-      setOutputReady(true);
-      updateStats();
-      saveHistory(raw);
+      if (!raw.trim()) throw new Error("左側にHTMLを入力してください。");
 
-      const inKb = (new TextEncoder().encode(raw).length / 1024).toFixed(2);
-      const outKb = (new TextEncoder().encode(packed).length / 1024).toFixed(2);
-      setStatus(`右側に難読化コードを出力しました（${modeSelect.value}）。`, "ok", `${inKb} KB → ${outKb} KB`);
+      const mode = lockModeEl.value;
+      let secret = passInputEl.value;
+      if (mode === "passphrase" && !secret) {
+        throw new Error("パスフレーズロック時はパスフレーズを入力してください。");
+      }
+      if (mode === "embedded") {
+        secret = toHex(crypto.getRandomValues(new Uint8Array(24)));
+      }
+
+      const cleanHtml = preprocessHtml(raw);
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(secret, salt);
+
+      const cipherBuf = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        key,
+        new TextEncoder().encode(cleanHtml)
+      );
+
+      const payload = JSON.stringify({
+        s: toHex(salt),
+        i: toHex(iv),
+        c: toHex(cipherBuf)
+      });
+
+      const idData = randIdent("d_");
+      const idFn = randIdent("u_");
+      const idKey = secret;
+
+      if (mode === "embedded") {
+        return [
+          "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body>",
+          "<script>",
+          `const ${idData}=${JSON.stringify(payload)};`,
+          `const ${idKey.length ? "k_" + randIdent() : "k"}="${idKey}";`,
+          `(async function ${idFn}(){`,
+          `const p=JSON.parse(${idData});`,
+          `const h=x=>Uint8Array.from(x.match(/.{2}/g),b=>parseInt(b,16));`,
+          `const bk=await crypto.subtle.importKey("raw",new TextEncoder().encode("${idKey}"),"PBKDF2",false,["deriveKey"]);`,
+          `const dk=await crypto.subtle.deriveKey({name:"PBKDF2",salt:h(p.s),iterations:250000,hash:"SHA-256"},bk,{name:"AES-GCM",length:256},false,["decrypt"]);`,
+          `const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:h(p.i)},dk,h(p.c));`,
+          `const html=new TextDecoder().decode(pt);`,
+          `document.open();document.write(html);document.close();`,
+          `})();`,
+          "<\/script></body></html>"
+        ].join("");
+      }
+
+      return [
+        "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Protected</title>",
+        "<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070913;color:#f8fafc;font-family:monospace}.box{width:min(92vw,380px);padding:20px;border:1px solid #233252;border-radius:14px;background:#0c1222}input,button{width:100%;padding:10px;margin-top:10px;border-radius:10px;border:1px solid #233252;background:#121a30;color:#fff;font:inherit}button{background:linear-gradient(90deg,#ff3355,#2d8cff);border:0;font-weight:800;cursor:pointer}</style></head><body>",
+        "<div class=\"box\"><div>Passphrase Required</div><input id=\"pw\" type=\"password\" placeholder=\"パスフレーズ\" /><button id=\"go\" type=\"button\">解除して表示</button><div id=\"err\" style=\"color:#ff6b84;font-size:12px;margin-top:8px\"></div></div>",
+        "<script>",
+        `const ${idData}=${JSON.stringify(payload)};`,
+        `const h=x=>Uint8Array.from(x.match(/.{2}/g),b=>parseInt(b,16));`,
+        `async function ${idFn}(){`,
+        `const pw=document.getElementById("pw").value;`,
+        `const err=document.getElementById("err");`,
+        `try{const p=JSON.parse(${idData});const bk=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);const dk=await crypto.subtle.deriveKey({name:"PBKDF2",salt:h(p.s),iterations:250000,hash:"SHA-256"},bk,{name:"AES-GCM",length:256},false,["decrypt"]);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:h(p.i)},dk,h(p.c));const html=new TextDecoder().decode(pt);document.open();document.write(html);document.close();}catch(e){err.textContent="復号に失敗しました（パスフレーズ不一致）";}`,
+        `}`,
+        `document.getElementById("go").onclick=${idFn};`,
+        `document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")${idFn}()});`,
+        "<\/script></body></html>"
+      ].join("");
+    }
+
+    async function runPack() {
+      try {
+        setStatus("AES-GCMで暗号化中...");
+        const raw = inputEl.value;
+        const packed = await buildEncryptedHtml();
+        outputEl.value = packed;
+        setOutputReady(true);
+        updateStats();
+
+        const inKb = (new TextEncoder().encode(raw).length / 1024).toFixed(2);
+        const outKb = (new TextEncoder().encode(packed).length / 1024).toFixed(2);
+        setStatus(`AES-GCM出力完了（${lockModeEl.value}）`, "ok", `${inKb} KB → ${outKb} KB`);
+      } catch (err) {
+        setStatus(err.message || "暗号化に失敗しました。", "err");
+      }
     }
 
     async function copyOutput() {
       if (!outputEl.value) {
-        setStatus("先に右へ難読化してください。", "err");
+        setStatus("先にAES難読化を実行してください。", "err");
         return;
       }
       try {
@@ -843,7 +819,7 @@
     dockCopyBtn.addEventListener("click", copyOutput);
 
     sampleBtn.addEventListener("click", () => {
-      inputEl.value = `<!DOCTYPE html>\n<html lang="ja">\n<body>\n  <h1>Hello S9</h1>\n  <script>console.log("packed by saku");<\/script>\n</body>\n</html>`;
+      inputEl.value = `<!DOCTYPE html>\n<html lang="ja">\n<body>\n  <h1>Hello S9 AES</h1>\n  <script>console.log("AES-GCM protected");<\/script>\n</body>\n</html>`;
       updateStats();
       setStatus("サンプルHTMLを読み込みました。", "ok");
     });
@@ -885,23 +861,16 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "saku-packed.html";
+      a.download = "saku-aes-protected.html";
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      setStatus("saku-packed.html を保存しました。", "ok", sizeInfo.textContent);
-    });
-
-    clearHistoryBtn.addEventListener("click", () => {
-      localStorage.removeItem(HISTORY_KEY);
-      renderHistory();
-      setStatus("履歴を削除しました。", "ok");
+      setStatus("saku-aes-protected.html を保存しました。", "ok", sizeInfo.textContent);
     });
 
     inputEl.addEventListener("input", updateStats);
     updateStats();
-    renderHistory();
   </script>
 </body>
 </html>
