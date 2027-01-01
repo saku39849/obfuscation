@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>saku HTML OBFUSCATOR — Red &amp; Blue Edition</title>
-  <meta name="description" content="sakuが作った赤×青デザインのブラウザ完結HTML/CSS/JS難読化・暗号化ツール。" />
+  <title>S9 Pack — HTML Code Scrambler</title>
+  <meta name="description" content="S9コミュニティ向け。HTMLを左右比較で難読化・パックするsaku製ブラウザツール。" />
   <style>
     :root {
-      --bg: #060711;
-      --surface: #0c1021;
-      --surface-2: #121830;
+      --bg: #070913;
+      --panel: #0d1222;
+      --panel-2: #131a30;
       --text: #f8fafc;
-      --muted: #a3b1cc;
-      --border: #253156;
-      --red: #ff2a4b;
-      --red-dark: #9e0b26;
-      --blue: #2589ff;
-      --blue-dark: #0f4499;
+      --muted: #9aa8c7;
+      --line: #23304f;
+      --red: #ff3355;
+      --red-soft: rgba(255, 51, 85, 0.14);
+      --blue: #2d8cff;
+      --blue-soft: rgba(45, 140, 255, 0.15);
       --ok: #38bdf8;
-      --radius: 12px;
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; }
@@ -26,104 +26,73 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Hiragino Sans", "Noto Sans JP", monospace;
-      background:
-        radial-gradient(620px 340px at 22% -60px, rgba(255, 42, 75, 0.28), transparent 70%),
-        radial-gradient(640px 360px at 80% -40px, rgba(37, 137, 255, 0.30), transparent 72%),
-        linear-gradient(180deg, #070917 0%, var(--bg) 55%, #05060e 100%);
-      color: var(--text);
-      line-height: 1.6;
       display: flex;
       flex-direction: column;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Hiragino Sans", "Noto Sans JP", monospace;
+      color: var(--text);
+      background:
+        radial-gradient(640px 300px at 18% 0%, rgba(255, 51, 85, 0.22), transparent 70%),
+        radial-gradient(640px 300px at 82% 0%, rgba(45, 140, 255, 0.24), transparent 70%),
+        var(--bg);
+      line-height: 1.6;
     }
 
-    .container {
+    .wrap {
       width: 100%;
-      max-width: 820px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 28px 16px 40px;
+      padding: 24px 16px 36px;
       flex: 1;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #e2e8f0;
-      border: 1px solid rgba(37, 137, 255, 0.45);
-      background: linear-gradient(90deg, rgba(255, 42, 75, 0.18), rgba(37, 137, 255, 0.18));
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .badge i {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 0 10px var(--red), 12px 0 0 var(--blue), 12px 0 10px var(--blue);
-      margin-right: 12px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(1.6rem, 5.2vw, 2.4rem);
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      line-height: 1.24;
-      background: linear-gradient(90deg, #ff3b5c 0%, #ff6b81 36%, #59a9ff 68%, #1d7bff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 18px rgba(37, 137, 255, 0.25));
-    }
-
-    .subtitle {
-      margin: 10px 0 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-
-    .section-head {
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--line);
     }
 
-    .section-title {
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .title-red {
-      color: #ff4d6d;
-      text-shadow: 0 0 12px rgba(255, 42, 75, 0.35);
-    }
-
-    .title-blue {
-      color: #4da1ff;
-      text-shadow: 0 0 12px rgba(37, 137, 255, 0.35);
-    }
-
-    .btn-group {
+    .brand {
       display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--red), var(--blue));
+      box-shadow: 0 0 20px rgba(45, 140, 255, 0.28);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -131,169 +100,239 @@
     button {
       font: inherit;
       cursor: pointer;
-      border-radius: 8px;
-      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      border-radius: 10px;
+      transition: transform 0.08s ease, filter 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    button:active {
-      transform: translateY(1px);
-    }
+    button:active { transform: translateY(1px); }
 
-    .btn-sub {
-      background: var(--surface-2);
-      color: #f1f5f9;
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      font-size: 0.8rem;
+    .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 8px 13px;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
-    .btn-sub:hover {
-      border-color: var(--blue);
-      background: rgba(37, 137, 255, 0.18);
-    }
+    .btn:hover:not(:disabled) { border-color: var(--blue); }
+    .btn.red:hover:not(:disabled) { border-color: var(--red); background: var(--red-soft); }
+    .btn.blue:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .btn-sub.btn-red:hover {
-      border-color: var(--red);
-      background: rgba(255, 42, 75, 0.2);
-    }
-
-    .btn-sub:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(90deg, var(--red-dark) 0%, var(--red) 48%, var(--blue) 100%);
+    .btn-run {
+      background: linear-gradient(90deg, #b81434, var(--red) 45%, var(--blue));
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 12px 34px;
-      font-size: 0.98rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 9px 20px;
+      font-size: 0.88rem;
       font-weight: 900;
-      letter-spacing: 0.05em;
-      box-shadow:
-        -8px 4px 24px rgba(255, 42, 75, 0.35),
-        8px 4px 24px rgba(37, 137, 255, 0.38);
+      box-shadow: 0 4px 18px rgba(45, 140, 255, 0.26);
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.12);
-      box-shadow:
-        -10px 4px 28px rgba(255, 42, 75, 0.48),
-        10px 4px 28px rgba(37, 137, 255, 0.52);
+    .btn-run:hover { filter: brightness(1.1); }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
-    .action-center {
-      text-align: center;
-      margin: 22px 0;
+    @media (max-width: 820px) {
+      .split { grid-template-columns: 1fr; }
+    }
+
+    .pane {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pane.left { border-top: 3px solid var(--red); }
+    .pane.right { border-top: 3px solid var(--blue); }
+
+    .pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pane-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .pane.left .pane-label { color: #ff6b84; }
+    .pane.right .pane-label { color: #6ab0ff; }
+
+    .pane-tools {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     textarea {
       width: 100%;
-      min-height: 220px;
+      min-height: 360px;
       resize: vertical;
-      background: var(--surface);
-      color: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #060811;
+      color: var(--text);
+      padding: 13px;
       font-family: inherit;
-      font-size: 0.84rem;
-      line-height: 1.5;
+      font-size: 0.82rem;
+      line-height: 1.52;
       outline: none;
     }
 
-    #inputHtml:focus {
+    .pane.left textarea:focus {
       border-color: var(--red);
-      box-shadow: 0 0 0 2px rgba(255, 42, 75, 0.28);
+      box-shadow: 0 0 0 2px rgba(255, 51, 85, 0.22);
     }
 
-    #outputHtml:focus {
+    .pane.right textarea:focus {
       border-color: var(--blue);
-      box-shadow: 0 0 0 2px rgba(37, 137, 255, 0.3);
+      box-shadow: 0 0 0 2px rgba(45, 140, 255, 0.25);
     }
 
-    textarea::placeholder {
-      color: #6b7b99;
-    }
+    textarea::placeholder { color: #637294; }
 
-    .status {
-      margin-top: 8px;
-      min-height: 1.4em;
+    .status-bar {
+      margin-top: 12px;
+      min-height: 1.5em;
       font-size: 0.82rem;
       color: var(--muted);
-      text-align: right;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .status.ok { color: var(--ok); }
-    .status.err { color: var(--red); }
+    .status-bar.ok { color: var(--ok); }
+    .status-bar.err { color: var(--red); }
 
-    footer {
-      border-top: 1px solid var(--border);
-      background: linear-gradient(90deg, rgba(255, 42, 75, 0.08), rgba(37, 137, 255, 0.08));
-      padding: 16px;
-      text-align: center;
-      font-size: 0.78rem;
+    .community-footer {
+      border-top: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(255, 51, 85, 0.09), rgba(45, 140, 255, 0.09));
+      padding: 20px 16px 26px;
+    }
+
+    .community-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .community-box strong {
+      display: block;
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+    }
+
+    .community-box span {
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    footer a {
-      color: #93c5fd;
-      text-decoration: none;
-      margin: 0 8px;
+    .community-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    footer a:hover { color: #ff6b81; }
+    .community-links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 7px 13px;
+      border-radius: 999px;
+    }
+
+    .community-links a:hover {
+      border-color: var(--blue);
+      color: #8cc2ff;
+    }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <div class="badge"><i></i>BUILT BY saku · RED &amp; BLUE</div>
-      <h1>saku HTML<br />OBFUSCATOR (AUTO)</h1>
-      <p class="subtitle">HTML / CSS / JS Deep Encrypter &amp; Packer</p>
-    </header>
-
-    <section aria-label="入力エリア">
-      <div class="section-head">
-        <label class="section-title title-red" for="inputHtml">Input HTML</label>
-        <button class="btn-sub btn-red" id="clearBtn" type="button">クリア</button>
-      </div>
-      <textarea
-        id="inputHtml"
-        spellcheck="false"
-        placeholder="難読化したいHTMLコードをここに貼り付けてください"
-      ></textarea>
-    </section>
-
-    <div class="action-center">
-      <button class="btn-primary" id="runBtn" type="button">難読化を実行</button>
-    </div>
-
-    <section aria-label="出力エリア">
-      <div class="section-head">
-        <label class="section-title title-blue" for="outputHtml">Output HTML</label>
-        <div class="btn-group">
-          <button class="btn-sub" id="copyBtn" type="button" disabled>コピー</button>
-          <button class="btn-sub" id="downloadBtn" type="button" disabled>ダウンロード</button>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">S9</div>
+        <div>
+          <h1 class="brand-title">S9 Code Scrambler</h1>
+          <p class="brand-sub">左に元のHTML・右にパック済みコード · by saku</p>
         </div>
       </div>
-      <textarea
-        id="outputHtml"
-        readonly
-        spellcheck="false"
-        placeholder="ここに難読化・暗号化されたコードが出力されます..."
-      ></textarea>
-      <div class="status" id="statusText"></div>
+      <div class="actions">
+        <button class="btn-run" id="runBtn" type="button">右へパックする</button>
+      </div>
+    </header>
+
+    <section class="split" aria-label="左右エディタ">
+      <div class="pane left">
+        <div class="pane-head">
+          <label class="pane-label" for="inputHtml">通常HTML（入力）</label>
+          <div class="pane-tools">
+            <button class="btn red" id="clearBtn" type="button">クリア</button>
+          </div>
+        </div>
+        <textarea
+          id="inputHtml"
+          spellcheck="false"
+          placeholder="ここに元のHTMLコードを貼り付け..."
+        ></textarea>
+      </div>
+
+      <div class="pane right">
+        <div class="pane-head">
+          <label class="pane-label" for="outputHtml">難読化コード（出力）</label>
+          <div class="pane-tools">
+            <button class="btn blue" id="copyBtn" type="button" disabled>コピー</button>
+            <button class="btn blue" id="downloadBtn" type="button" disabled>保存</button>
+          </div>
+        </div>
+        <textarea
+          id="outputHtml"
+          readonly
+          spellcheck="false"
+          placeholder="ここに変換後のコードが出ます..."
+        ></textarea>
+      </div>
     </section>
+
+    <div class="status-bar" id="statusBar">
+      <span id="statusMsg">待機中</span>
+      <span id="sizeInfo"></span>
+    </div>
   </main>
 
-  <footer>
-    <span>© saku</span>
-    <a href="https://s9-roblox-en.vercel.app/" target="_blank" rel="noopener noreferrer">s9-roblox-en</a>
+  <footer class="community-footer">
+    <div class="community-inner">
+      <div class="community-box">
+        <strong>S9コミュニティ</strong>
+        <span>sakuが制作・公開しているブラウザツール群（GitHub / Vercel）</span>
+      </div>
+      <div class="community-links">
+        <a href="https://s9-roblox-en.vercel.app/" target="_blank" rel="noopener noreferrer">s9-roblox-en</a>
+        <a href="https://github.com/saku39849/display-source-code" target="_blank" rel="noopener noreferrer">display-source-code</a>
+      </div>
+    </div>
   </footer>
 
   <script>
@@ -303,22 +342,24 @@
     const runBtn = document.getElementById("runBtn");
     const copyBtn = document.getElementById("copyBtn");
     const downloadBtn = document.getElementById("downloadBtn");
-    const statusText = document.getElementById("statusText");
+    const statusBar = document.getElementById("statusBar");
+    const statusMsg = document.getElementById("statusMsg");
+    const sizeInfo = document.getElementById("sizeInfo");
 
-    function setStatus(msg, type = "") {
-      statusText.className = "status" + (type ? ` ${type}` : "");
-      statusText.textContent = msg;
+    function setStatus(msg, type = "", info = "") {
+      statusBar.className = "status-bar" + (type ? ` ${type}` : "");
+      statusMsg.textContent = msg;
+      sizeInfo.textContent = info;
     }
 
-    function obfuscateHtml(rawHtml) {
+    function packHtml(rawHtml) {
       const bytes = new TextEncoder().encode(rawHtml);
       const xorKey = Math.floor(Math.random() * 200) + 21;
       const shift = Math.floor(Math.random() * 40) + 17;
 
       let hex = "";
       for (let i = 0; i < bytes.length; i++) {
-        const enc = (bytes[i] ^ xorKey).toString(16).padStart(2, "0");
-        hex += enc;
+        hex += (bytes[i] ^ xorKey).toString(16).padStart(2, "0");
       }
 
       const loader =
@@ -345,22 +386,17 @@
     runBtn.addEventListener("click", () => {
       const raw = inputEl.value;
       if (!raw.trim()) {
-        setStatus("HTMLコードを入力してください。", "err");
+        setStatus("左側にHTMLを入力してください。", "err");
         return;
       }
+      const packed = packHtml(raw);
+      outputEl.value = packed;
+      copyBtn.disabled = false;
+      downloadBtn.disabled = false;
 
-      try {
-        const result = obfuscateHtml(raw);
-        outputEl.value = result;
-        copyBtn.disabled = false;
-        downloadBtn.disabled = false;
-
-        const inKb = (new TextEncoder().encode(raw).length / 1024).toFixed(2);
-        const outKb = (new TextEncoder().encode(result).length / 1024).toFixed(2);
-        setStatus(`完了: ${inKb} KB → ${outKb} KB`, "ok");
-      } catch (err) {
-        setStatus(`エラー: ${err.message}`, "err");
-      }
+      const inKb = (new TextEncoder().encode(raw).length / 1024).toFixed(2);
+      const outKb = (new TextEncoder().encode(packed).length / 1024).toFixed(2);
+      setStatus("変換完了", "ok", `${inKb} KB → ${outKb} KB`);
     });
 
     clearBtn.addEventListener("click", () => {
@@ -368,7 +404,7 @@
       outputEl.value = "";
       copyBtn.disabled = true;
       downloadBtn.disabled = true;
-      setStatus("");
+      setStatus("待機中");
       inputEl.focus();
     });
 
@@ -376,14 +412,11 @@
       if (!outputEl.value) return;
       try {
         await navigator.clipboard.writeText(outputEl.value);
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = "コピー済";
-        setStatus("クリップボードにコピーしました。", "ok");
-        setTimeout(() => { copyBtn.textContent = prev; }, 1200);
+        setStatus("右側のコードをコピーしました。", "ok", sizeInfo.textContent);
       } catch {
         outputEl.select();
         document.execCommand("copy");
-        setStatus("クリップボードにコピーしました。", "ok");
+        setStatus("右側のコードをコピーしました。", "ok", sizeInfo.textContent);
       }
     });
 
@@ -393,12 +426,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "obfuscated.html";
+      a.download = "s9-packed.html";
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      setStatus("obfuscated.html をダウンロードしました。", "ok");
+      setStatus("s9-packed.html を保存しました。", "ok", sizeInfo.textContent);
     });
   </script>
 </body>
