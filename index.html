@@ -3,46 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S9 Pack — HTML Code Scrambler</title>
-  <meta name="description" content="S9コミュニティ向け。HTMLを左右比較で難読化・パックするsaku製ブラウザツール。" />
+  <title>saku Scrambler — 左:通常 / 右:難読化</title>
+  <meta name="description" content="左に通常HTML、右に難読化コードを並べるsaku製ツール。S9コミュニティ導線・履歴・テスト実行付き。" />
   <style>
     :root {
-      --bg: #070913;
-      --panel: #0d1222;
-      --panel-2: #131a30;
+      --bg: #060812;
+      --panel: #0c1222;
+      --panel-2: #121a30;
       --text: #f8fafc;
-      --muted: #9aa8c7;
-      --line: #23304f;
+      --muted: #9fb0cf;
+      --line: #233252;
       --red: #ff3355;
       --red-soft: rgba(255, 51, 85, 0.14);
       --blue: #2d8cff;
-      --blue-soft: rgba(45, 140, 255, 0.15);
+      --blue-soft: rgba(45, 140, 255, 0.16);
       --ok: #38bdf8;
-      --radius: 14px;
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Hiragino Sans", "Noto Sans JP", monospace;
       color: var(--text);
       background:
-        radial-gradient(640px 300px at 18% 0%, rgba(255, 51, 85, 0.22), transparent 70%),
-        radial-gradient(640px 300px at 82% 0%, rgba(45, 140, 255, 0.24), transparent 70%),
+        radial-gradient(720px 340px at 15% 0%, rgba(255, 51, 85, 0.22), transparent 70%),
+        radial-gradient(720px 340px at 85% 0%, rgba(45, 140, 255, 0.24), transparent 70%),
         var(--bg);
       line-height: 1.6;
+      padding-bottom: 76px;
     }
 
     .wrap {
-      width: 100%;
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 24px 16px 36px;
-      flex: 1;
+      padding: 20px 16px 40px;
     }
 
     .topbar {
@@ -51,94 +49,182 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
       padding: 14px 18px;
       border-radius: var(--radius);
       background: var(--panel);
       border: 1px solid var(--line);
+      margin-bottom: 14px;
     }
 
-    .brand {
+    .brand-link {
       display: flex;
       align-items: center;
       gap: 12px;
+      text-decoration: none;
+      color: inherit;
     }
 
-    .mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 0.95rem;
-      color: #fff;
-      background: linear-gradient(135deg, var(--red), var(--blue));
-      box-shadow: 0 0 20px rgba(45, 140, 255, 0.28);
+    .mark-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 18px rgba(255, 51, 85, 0.35), 0 0 18px rgba(45, 140, 255, 0.35);
+      transition: transform 0.15s ease;
     }
 
-    .brand-title {
+    .brand-link:hover .mark-img,
+    .comm-tap-icon:hover img {
+      transform: scale(1.06);
+    }
+
+    h1 {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 900;
       letter-spacing: 0.04em;
     }
 
-    .brand-sub {
-      margin: 0;
+    .sub {
+      margin: 2px 0 0;
       font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .actions {
+    .top-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    button {
-      font: inherit;
-      cursor: pointer;
-      border-radius: 10px;
-      transition: transform 0.08s ease, filter 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    button:active { transform: translateY(1px); }
-
-    .btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-      padding: 8px 13px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .btn:hover:not(:disabled) { border-color: var(--blue); }
-    .btn.red:hover:not(:disabled) { border-color: var(--red); background: var(--red-soft); }
-    .btn.blue:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
     .btn-run {
-      background: linear-gradient(90deg, #b81434, var(--red) 45%, var(--blue));
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 9px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      padding: 10px 20px;
+      font: inherit;
       font-size: 0.88rem;
       font-weight: 900;
-      box-shadow: 0 4px 18px rgba(45, 140, 255, 0.26);
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(90deg, #b81434, var(--red) 48%, var(--blue));
+      box-shadow: 0 6px 22px rgba(45, 140, 255, 0.28);
     }
 
     .btn-run:hover { filter: brightness(1.1); }
 
-    .split {
+    .btn-ghost {
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover { border-color: var(--blue); color: #93c5fd; }
+
+    .options-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+    }
+
+    .opt-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .opt-group select {
+      font: inherit;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+
+    .opt-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .media-strip {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 820px) {
+      .media-strip { grid-template-columns: 1fr; }
+    }
+
+    .media-card {
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      min-height: 124px;
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .media-card.tap-comm:hover { border-color: var(--blue); }
+
+    .media-thumb {
+      width: 88px;
+      height: 88px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .media-fallback {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 11px;
+      border: 1px dashed var(--line);
+      background: linear-gradient(90deg, var(--red-soft), var(--blue-soft));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .media-fallback strong { font-size: 0.9rem; display: block; }
+    .media-fallback span { font-size: 0.78rem; color: var(--muted); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
       .split { grid-template-columns: 1fr; }
     }
 
@@ -152,8 +238,8 @@
       gap: 10px;
     }
 
-    .pane.left { border-top: 3px solid var(--red); }
-    .pane.right { border-top: 3px solid var(--blue); }
+    .pane.left { border-top: 4px solid var(--red); }
+    .pane.right { border-top: 4px solid var(--blue); }
 
     .pane-head {
       display: flex;
@@ -163,33 +249,59 @@
       flex-wrap: wrap;
     }
 
-    .pane-label {
-      font-size: 0.86rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+    .pane-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .pane.left .pane-label { color: #ff6b84; }
-    .pane.right .pane-label { color: #6ab0ff; }
+    .pane.left .pane-title { color: #ff6b84; }
+    .pane.right .pane-title { color: #6ab0ff; }
 
-    .pane-tools {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--panel-2);
     }
+
+    .tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    button.mini, label.mini {
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    button.mini:hover:not(:disabled), label.mini:hover { border-color: var(--blue); }
+    button.mini.red:hover:not(:disabled) { border-color: var(--red); background: var(--red-soft); }
+    button.mini:disabled { opacity: 0.45; cursor: not-allowed; }
 
     textarea {
       width: 100%;
-      min-height: 360px;
+      min-height: 340px;
       resize: vertical;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1px solid var(--line);
-      background: #060811;
+      background: #060913;
       color: var(--text);
       padding: 13px;
       font-family: inherit;
       font-size: 0.82rem;
-      line-height: 1.52;
+      line-height: 1.55;
       outline: none;
     }
 
@@ -203,156 +315,414 @@
       box-shadow: 0 0 0 2px rgba(45, 140, 255, 0.25);
     }
 
-    textarea::placeholder { color: #637294; }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
 
-    .status-bar {
+    .status {
       margin-top: 12px;
-      min-height: 1.5em;
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .status-bar.ok { color: var(--ok); }
-    .status-bar.err { color: var(--red); }
-
-    .community-footer {
-      border-top: 1px solid var(--line);
-      background: linear-gradient(90deg, rgba(255, 51, 85, 0.09), rgba(45, 140, 255, 0.09));
-      padding: 20px 16px 26px;
-    }
-
-    .community-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .community-box strong {
-      display: block;
-      font-size: 0.96rem;
-      letter-spacing: 0.04em;
-    }
-
-    .community-box span {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .community-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .community-links a {
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
       background: var(--panel);
       border: 1px solid var(--line);
-      padding: 7px 13px;
-      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .community-links a:hover {
-      border-color: var(--blue);
-      color: #8cc2ff;
+    .status.ok { color: var(--ok); border-color: rgba(56, 189, 248, 0.35); }
+    .status.err { color: #ff6b84; border-color: rgba(255, 51, 85, 0.35); }
+
+    .history-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .history-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-chip {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font: inherit;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .history-chip:hover { border-color: var(--blue); }
+
+    .community {
+      margin-top: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(500px 220px at 10% 0%, rgba(255, 51, 85, 0.22), transparent 70%),
+        radial-gradient(500px 220px at 90% 100%, rgba(45, 140, 255, 0.24), transparent 70%),
+        var(--panel);
+      padding: 24px 22px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .community { grid-template-columns: 1fr; }
+    }
+
+    .comm-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .comm-tap-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: block;
+      overflow: hidden;
+      border: 2px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 8px 24px rgba(45, 140, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .comm-tap-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.15s ease;
+    }
+
+    .comm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(45, 140, 255, 0.45);
+      color: #93c5fd;
+    }
+
+    .community h2 { margin: 0 0 8px; font-size: 1.35rem; font-weight: 900; }
+    .community p { margin: 0 0 14px; color: var(--muted); font-size: 0.88rem; }
+
+    .perks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .perk {
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+    }
+
+    .comm-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .comm-btn {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    .comm-btn.primary {
+      background: linear-gradient(90deg, var(--red), var(--blue));
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .comm-preview {
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #070b16;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comm-preview a { display: block; border-radius: 10px; overflow: hidden; }
+    .comm-preview img {
+      width: 100%;
+      height: 176px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    .comm-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .mobile-dock {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 30;
+      display: none;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(9, 13, 26, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 780px) {
+      .mobile-dock { display: flex; }
+    }
+
+    .mobile-dock button, .mobile-dock a {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .mobile-dock .dock-run {
+      background: linear-gradient(90deg, var(--red), var(--blue));
+      border-color: transparent;
+      color: #fff;
     }
   </style>
 </head>
 <body>
   <main class="wrap">
     <header class="topbar">
-      <div class="brand">
-        <div class="mark">S9</div>
+      <a class="brand-link" href="#s9-community" title="タップしてS9コミュニティへ移動">
+        <img class="mark-img" src="assets/preview.png" alt="saku アイコン" onerror="this.style.background='linear-gradient(135deg,#ff3355,#2d8cff)';" />
         <div>
-          <h1 class="brand-title">S9 Code Scrambler</h1>
-          <p class="brand-sub">左に元のHTML・右にパック済みコード · by saku</p>
+          <h1>saku Scrambler</h1>
+          <p class="sub">左：通常HTML（赤） ／ 右：難読化コード（青） · アイコンタップでS9へ</p>
         </div>
-      </div>
-      <div class="actions">
-        <button class="btn-run" id="runBtn" type="button">右へパックする</button>
+      </a>
+      <div class="top-actions">
+        <button class="btn-ghost" id="sampleBtn" type="button">サンプル読込</button>
+        <button class="btn-run" id="runBtn" type="button">右へ難読化 →</button>
       </div>
     </header>
 
-    <section class="split" aria-label="左右エディタ">
+    <section class="options-bar" aria-label="難読化オプション">
+      <div class="opt-group">
+        <label>
+          強度:
+          <select id="modeSelect">
+            <option value="single">Standard (1重)</option>
+            <option value="double">Double Pack (2重)</option>
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" id="stripComments" checked />
+          HTMLコメント削除
+        </label>
+      </div>
+      <a class="btn-ghost" href="#s9-community" style="padding:5px 12px;font-size:0.78rem;">S9コミュニティへ ↓</a>
+    </section>
+
+    <section class="media-strip" aria-label="ツール画像エリア">
+      <a class="media-card tap-comm" href="#s9-community" title="タップしてS9コミュニティへ">
+        <img class="media-thumb" src="assets/preview.png" alt="saku ネオンアイコン" onerror="this.style.display='none';" />
+        <div class="media-fallback">
+          <div>
+            <strong>saku Scrambler · S9コミュニティ連携</strong>
+            <span>画像やアイコンをタップするとS9コミュニティへ移動できるよ</span>
+          </div>
+          <span class="tag">TAP → S9</span>
+        </div>
+      </a>
+      <div class="media-card">
+        <div class="media-fallback" style="width:100%;">
+          <div>
+            <strong>ショートカット</strong>
+            <span>ファイル読込・テスト実行・履歴復元に対応</span>
+          </div>
+          <span class="tag">v2.1</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="split" aria-label="左右比較エディタ">
       <div class="pane left">
         <div class="pane-head">
-          <label class="pane-label" for="inputHtml">通常HTML（入力）</label>
-          <div class="pane-tools">
-            <button class="btn red" id="clearBtn" type="button">クリア</button>
+          <div class="pane-title">左：通常HTML <span class="tag">INPUT</span></div>
+          <div class="tools">
+            <label class="mini" for="fileInput">読込</label>
+            <input id="fileInput" type="file" accept=".html,.htm,.txt" hidden />
+            <button class="mini red" id="clearBtn" type="button">クリア</button>
           </div>
         </div>
-        <textarea
-          id="inputHtml"
-          spellcheck="false"
-          placeholder="ここに元のHTMLコードを貼り付け..."
-        ></textarea>
+        <textarea id="inputHtml" spellcheck="false" placeholder="ここに元のHTMLコードを貼り付け..."></textarea>
+        <div class="meta-row">
+          <span id="inStats">0 文字 / 0 行</span>
+          <span>UTF-8</span>
+        </div>
       </div>
 
       <div class="pane right">
         <div class="pane-head">
-          <label class="pane-label" for="outputHtml">難読化コード（出力）</label>
-          <div class="pane-tools">
-            <button class="btn blue" id="copyBtn" type="button" disabled>コピー</button>
-            <button class="btn blue" id="downloadBtn" type="button" disabled>保存</button>
+          <div class="pane-title">右：難読化コード <span class="tag">OUTPUT</span></div>
+          <div class="tools">
+            <button class="mini" id="testBtn" type="button" disabled>テスト実行</button>
+            <button class="mini" id="copyBtn" type="button" disabled>コピー</button>
+            <button class="mini" id="downloadBtn" type="button" disabled>保存</button>
           </div>
         </div>
-        <textarea
-          id="outputHtml"
-          readonly
-          spellcheck="false"
-          placeholder="ここに変換後のコードが出ます..."
-        ></textarea>
+        <textarea id="outputHtml" readonly spellcheck="false" placeholder="ここに難読化後のコードが出る..."></textarea>
+        <div class="meta-row">
+          <span id="outStats">0 文字</span>
+          <span>Packed</span>
+        </div>
       </div>
     </section>
 
-    <div class="status-bar" id="statusBar">
+    <div class="status" id="statusBar">
       <span id="statusMsg">待機中</span>
       <span id="sizeInfo"></span>
     </div>
+
+    <section class="history-box" aria-label="履歴">
+      <div class="history-head">
+        <span>直近の履歴（最大5件）</span>
+        <button class="mini red" id="clearHistoryBtn" type="button">履歴削除</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <section class="community" id="s9-community" aria-label="S9コミュニティ">
+      <div>
+        <div class="comm-icon-row">
+          <a class="comm-tap-icon" href="https://s9-roblox-en.vercel.app/" target="_blank" rel="noopener noreferrer" title="タップしてS9コミュニティ関連サイトへ">
+            <img src="assets/preview.png" alt="S9コミュニティ アイコン" />
+          </a>
+          <div>
+            <div class="comm-badge">COMMUNITY · TAP ICON TO JOIN</div>
+            <div style="font-size:0.78rem;color:var(--muted);">アイコンをタップすると外部リンクへ移動</div>
+          </div>
+        </div>
+        <h2>S9コミュニティ</h2>
+        <p>
+          自作ツール・HTML/JSの改造ネタ・Roblox系ユーティリティの共有や相談ができる場。
+          初めての人でもそのまま試せるテンプレや最新リンクをまとめてる。
+        </p>
+        <div class="perks">
+          <span class="perk">新作ツール先行共有</span>
+          <span class="perk">コピペで動くUI配布</span>
+          <span class="perk">バグ報告・改善相談</span>
+        </div>
+        <div class="comm-actions">
+          <a class="comm-btn primary" id="commJoinLink" href="https://s9-roblox-en.vercel.app/" target="_blank" rel="noopener noreferrer">s9-roblox-en を開く</a>
+          <a class="comm-btn" href="https://github.com/saku39849/display-source-code" target="_blank" rel="noopener noreferrer">GitHub を見る</a>
+        </div>
+      </div>
+
+      <div class="comm-preview">
+        <a href="https://s9-roblox-en.vercel.app/" target="_blank" rel="noopener noreferrer" title="タップしてS9コミュニティへ">
+          <img id="previewImg" src="assets/preview.png" alt="S9コミュニティ プレビュー画像" onerror="this.style.display='none';" />
+        </a>
+        <div class="comm-meta">
+          <span>Owner: saku</span>
+          <span>画像: assets/preview.png</span>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="community-footer">
-    <div class="community-inner">
-      <div class="community-box">
-        <strong>S9コミュニティ</strong>
-        <span>sakuが制作・公開しているブラウザツール群（GitHub / Vercel）</span>
-      </div>
-      <div class="community-links">
-        <a href="https://s9-roblox-en.vercel.app/" target="_blank" rel="noopener noreferrer">s9-roblox-en</a>
-        <a href="https://github.com/saku39849/display-source-code" target="_blank" rel="noopener noreferrer">display-source-code</a>
-      </div>
-    </div>
-  </footer>
+  <nav class="mobile-dock" aria-label="モバイル操作バー">
+    <button class="dock-run" id="dockRunBtn" type="button">難読化</button>
+    <button id="dockCopyBtn" type="button">コピー</button>
+    <a href="#s9-community">S9</a>
+  </nav>
 
   <script>
+    const COMMUNITY_URL = "https://s9-roblox-en.vercel.app/"; // コミュニティ招待URLが決まったらここを変更
+    const HISTORY_KEY = "saku_scrambler_history_v1";
+
     const inputEl = document.getElementById("inputHtml");
     const outputEl = document.getElementById("outputHtml");
-    const clearBtn = document.getElementById("clearBtn");
+    const modeSelect = document.getElementById("modeSelect");
+    const stripCommentsEl = document.getElementById("stripComments");
     const runBtn = document.getElementById("runBtn");
+    const dockRunBtn = document.getElementById("dockRunBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const sampleBtn = document.getElementById("sampleBtn");
+    const fileInput = document.getElementById("fileInput");
+    const testBtn = document.getElementById("testBtn");
     const copyBtn = document.getElementById("copyBtn");
+    const dockCopyBtn = document.getElementById("dockCopyBtn");
     const downloadBtn = document.getElementById("downloadBtn");
     const statusBar = document.getElementById("statusBar");
     const statusMsg = document.getElementById("statusMsg");
     const sizeInfo = document.getElementById("sizeInfo");
+    const inStats = document.getElementById("inStats");
+    const outStats = document.getElementById("outStats");
+    const historyList = document.getElementById("historyList");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+    document.getElementById("commJoinLink").href = COMMUNITY_URL;
+
+    function updateStats() {
+      const text = inputEl.value;
+      const lines = text ? text.split("\n").length : 0;
+      inStats.textContent = `${text.length} 文字 / ${lines} 行`;
+      outStats.textContent = `${outputEl.value.length} 文字`;
+    }
 
     function setStatus(msg, type = "", info = "") {
-      statusBar.className = "status-bar" + (type ? ` ${type}` : "");
+      statusBar.className = "status" + (type ? ` ${type}` : "");
       statusMsg.textContent = msg;
       sizeInfo.textContent = info;
     }
 
-    function packHtml(rawHtml) {
+    function setOutputReady(enabled) {
+      testBtn.disabled = !enabled;
+      copyBtn.disabled = !enabled;
+      downloadBtn.disabled = !enabled;
+    }
+
+    function packOnce(rawHtml) {
       const bytes = new TextEncoder().encode(rawHtml);
       const xorKey = Math.floor(Math.random() * 200) + 21;
       const shift = Math.floor(Math.random() * 40) + 17;
@@ -383,7 +753,59 @@
       );
     }
 
-    runBtn.addEventListener("click", () => {
+    function packHtml(rawHtml) {
+      let src = rawHtml;
+      if (stripCommentsEl.checked) {
+        src = src.replace(/<!--[\s\S]*?-->/g, "");
+      }
+      let out = packOnce(src);
+      if (modeSelect.value === "double") {
+        out = packOnce(out);
+      }
+      return out;
+    }
+
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistory(raw) {
+      const items = loadHistory().filter((x) => x.code !== raw);
+      items.unshift({
+        time: new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }),
+        len: raw.length,
+        code: raw
+      });
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 5)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const items = loadHistory();
+      if (!items.length) {
+        historyList.innerHTML = `<span style="color:var(--muted);font-size:0.78rem;">履歴はまだありません</span>`;
+        return;
+      }
+      historyList.innerHTML = "";
+      items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "history-chip";
+        btn.textContent = `#${idx + 1} (${item.time} / ${item.len}文字)`;
+        btn.addEventListener("click", () => {
+          inputEl.value = item.code;
+          updateStats();
+          setStatus(`履歴 #${idx + 1} を復元しました。`, "ok");
+        });
+        historyList.appendChild(btn);
+      });
+    }
+
+    function runPack() {
       const raw = inputEl.value;
       if (!raw.trim()) {
         setStatus("左側にHTMLを入力してください。", "err");
@@ -391,25 +813,20 @@
       }
       const packed = packHtml(raw);
       outputEl.value = packed;
-      copyBtn.disabled = false;
-      downloadBtn.disabled = false;
+      setOutputReady(true);
+      updateStats();
+      saveHistory(raw);
 
       const inKb = (new TextEncoder().encode(raw).length / 1024).toFixed(2);
       const outKb = (new TextEncoder().encode(packed).length / 1024).toFixed(2);
-      setStatus("変換完了", "ok", `${inKb} KB → ${outKb} KB`);
-    });
+      setStatus(`右側に難読化コードを出力しました（${modeSelect.value}）。`, "ok", `${inKb} KB → ${outKb} KB`);
+    }
 
-    clearBtn.addEventListener("click", () => {
-      inputEl.value = "";
-      outputEl.value = "";
-      copyBtn.disabled = true;
-      downloadBtn.disabled = true;
-      setStatus("待機中");
-      inputEl.focus();
-    });
-
-    copyBtn.addEventListener("click", async () => {
-      if (!outputEl.value) return;
+    async function copyOutput() {
+      if (!outputEl.value) {
+        setStatus("先に右へ難読化してください。", "err");
+        return;
+      }
       try {
         await navigator.clipboard.writeText(outputEl.value);
         setStatus("右側のコードをコピーしました。", "ok", sizeInfo.textContent);
@@ -418,6 +835,48 @@
         document.execCommand("copy");
         setStatus("右側のコードをコピーしました。", "ok", sizeInfo.textContent);
       }
+    }
+
+    runBtn.addEventListener("click", runPack);
+    dockRunBtn.addEventListener("click", runPack);
+    copyBtn.addEventListener("click", copyOutput);
+    dockCopyBtn.addEventListener("click", copyOutput);
+
+    sampleBtn.addEventListener("click", () => {
+      inputEl.value = `<!DOCTYPE html>\n<html lang="ja">\n<body>\n  <h1>Hello S9</h1>\n  <script>console.log("packed by saku");<\/script>\n</body>\n</html>`;
+      updateStats();
+      setStatus("サンプルHTMLを読み込みました。", "ok");
+    });
+
+    fileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      inputEl.value = await file.text();
+      updateStats();
+      setStatus(`${file.name} を読み込みました。`, "ok");
+      fileInput.value = "";
+    });
+
+    clearBtn.addEventListener("click", () => {
+      inputEl.value = "";
+      outputEl.value = "";
+      setOutputReady(false);
+      updateStats();
+      setStatus("待機中");
+      inputEl.focus();
+    });
+
+    testBtn.addEventListener("click", () => {
+      if (!outputEl.value) return;
+      const win = window.open("", "_blank");
+      if (!win) {
+        setStatus("ポップアップがブロックされました。", "err");
+        return;
+      }
+      win.document.open();
+      win.document.write(outputEl.value);
+      win.document.close();
+      setStatus("別タブでテスト実行しました。", "ok");
     });
 
     downloadBtn.addEventListener("click", () => {
@@ -426,13 +885,23 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "s9-packed.html";
+      a.download = "saku-packed.html";
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      setStatus("s9-packed.html を保存しました。", "ok", sizeInfo.textContent);
+      setStatus("saku-packed.html を保存しました。", "ok", sizeInfo.textContent);
     });
+
+    clearHistoryBtn.addEventListener("click", () => {
+      localStorage.removeItem(HISTORY_KEY);
+      renderHistory();
+      setStatus("履歴を削除しました。", "ok");
+    });
+
+    inputEl.addEventListener("input", updateStats);
+    updateStats();
+    renderHistory();
   </script>
 </body>
 </html>
